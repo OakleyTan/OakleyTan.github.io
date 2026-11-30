@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Not found · Zihan Tan</title>
+  <meta name="robots" content="noindex">
+  <script>
+    /* Old Academic Pages URLs -> sections of the new single-page site. */
+    (function () {
+      var p = location.pathname.replace(/\/+$/, '').toLowerCase();
+      var map = [
+        [/^\/(about(\.html)?|index\.html)$/, '/'],
+        [/^\/(cv|resume)(\.html)?$/, '/#experience'],
+        [/^\/(publications?|year-archive)(\/.*)?$/, '/#publications'],
+        [/^\/(talks?|teaching|portfolio|posts?|blog|archive|sitemap|terms|markdown|non-menu-page|archive-layout-with-content|categories|tags|talkmap)(\/.*|\.html)?$/, '/']
+      ];
+      for (var i = 0; i < map.length; i++) {
+        if (map[i][0].test(p)) { location.replace(map[i][1]); return; }
+      }
+    })();
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    .nf { min-height: 100vh; display: grid; place-items: center; padding: 48px var(--gutter); overflow: hidden; position: relative; }
+    .nf__art { position: absolute; inset: 0; pointer-events: none; }
+    .nf__art span { position: absolute; display: block; }
+    .nf__sun { width: min(46vw, 420px); aspect-ratio: 1; right: -8vw; top: -8vw; border-radius: 50%; background: var(--yellow); }
+    .nf__sq { width: min(22vw, 180px); aspect-ratio: 1; left: 6vw; bottom: 8vh; background: var(--blue); }
+    .nf__bar { left: -10vw; top: 58%; width: 130vw; height: 3px; background: var(--ink); transform: rotate(-12deg); }
+    .nf__box { position: relative; max-width: 560px; padding: 36px 34px 30px; background: var(--cream); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--red); }
+    .nf__code { margin: 0; font-size: clamp(72px, 14vw, 128px); font-weight: 800; line-height: .9; letter-spacing: -.04em; }
+    .nf__msg { margin: 16px 0 24px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <main class="nf">
+    <div class="nf__art" aria-hidden="true"><span class="nf__sun"></span><span class="nf__bar"></span><span class="nf__sq"></span></div>
+    <div class="nf__box">
+      <p class="nf__code">404</p>
+      <p class="nf__msg">This page does not exist. · 页面不存在。</p>
+      <a class="btn btn--solid" href="/"><i class="g g--circle" aria-hidden="true"></i>Zihan Tan · 谭子函</a>
+    </div>
+  </main>
+</body>
+</html>

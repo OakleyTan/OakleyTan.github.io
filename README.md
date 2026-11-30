@@ -1,77 +1,37 @@
-# Academic Pages
-**Academic Pages is a Github Pages template for academic websites.**
+# oakleytan.github.io
 
-![Academic Pages template example](images/homepage.png "Academic Pages template example")
+Personal homepage of Zihan Tan (谭子函), Ph.D. student at the School of Computer Science, Wuhan University.
+Live at <https://oakleytan.github.io/>.
 
-# Getting Started
+The site is plain static HTML/CSS/JS. There is no build step: GitHub Pages serves the files as they are
+(`.nojekyll` turns off Jekyll).
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and add your content.
-1. Upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+## Layout
 
-See more info at https://academicpages.github.io/
-
-## Running locally
-
-When you are initially working your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
-
-1. Clone the repository and made updates as detailed above.
-1. Make sure you have ruby-dev, bundler, and nodejs installed
-    
-    On most Linux distribution and [Windows Subsystem Linux](https://learn.microsoft.com/en-us/windows/wsl/about) the command is:
-    ```bash
-    sudo apt install ruby-dev ruby-bundler nodejs
-    ```
-    On MacOS the commands are:
-    ```bash
-    brew install ruby
-    brew install node
-    gem install bundler
-    ```
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
-
-If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
-
-## Using Docker
-
-Working from a different OS, or just want to avoid installing dependencies? You can use the provided `Dockerfile` to build a container that will run the site for you if you have [Docker](https://www.docker.com/) installed.
-
-Start by build the container:
-
-```bash
-docker build -t jekyll-site .
+```
+index.html              the whole page, English and Chinese side by side
+404.html                not-found page; also redirects the old Academic Pages URLs (/cv/, /publications/ …)
+assets/css/main.css     all styles (colour tokens at the top)
+assets/js/main.js       language switch, publication filter, author-list folding, figure lightbox
+assets/img/pubs/        one figure per paper (WebP, ≤1600 px wide)
+assets/img/             portrait, favicon, social-sharing card (og.jpg)
+assets/fonts/           Jost and DM Mono, self-hosted (SIL Open Font License, see OFL-*.txt)
 ```
 
-Next, run the container:
-```bash
-docker run -p 4000:4000 --rm -v $(pwd):/usr/src/app jekyll-site
+## Editing
+
+- **Bilingual text.** Every piece of visible text comes in a pair: `<span lang="en">…</span><span lang="zh-CN">…</span>`
+  (or the same with `<p>`). Edit both halves. English is the default; `?lang=zh` opens the Chinese version, and the
+  visitor's last choice is remembered.
+- **Add a paper.** Copy one `<li class="pub">` block in the Publications section, change the text and links, and set
+  `data-topic` to `fgl` or `agent` so the filter buttons work. Put its figure in `assets/img/pubs/` and keep the
+  `width`/`height` attributes equal to the image's pixel size, which keeps the page from jumping while images load.
+  Co-authored papers use the shorter `<li class="cpub">` block.
+- **Numbers.** The counts in the stats strip (papers, citations, stars) are typed by hand; update them when they change.
+
+## Preview locally
+
+```sh
+python3 -m http.server 8000
+# then open http://localhost:8000/ (or http://localhost:8000/?lang=zh)
 ```
-
-# Maintenance
-
-Bug reports and feature requests to the template should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
-
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii) and additional maintainers would be welcomed.
-
-## Bugfixes and enhancements
-
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of template to your fork as well.
-
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch.
-
----
-<div align="center">
-    
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
-[![GitHub contributors](https://img.shields.io/github/contributors/academicpages/academicpages.github.io.svg)](https://github.com/academicpages/academicpages.github.io/graphs/contributors)
-[![GitHub release](https://img.shields.io/github/v/release/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/releases/latest)
-[![GitHub license](https://img.shields.io/github/license/academicpages/academicpages.github.io?color=blue)](https://github.com/academicpages/academicpages.github.io/blob/master/LICENSE)
-
-[![GitHub stars](https://img.shields.io/github/stars/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io)
-[![GitHub forks](https://img.shields.io/github/forks/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/fork)
-</div>
