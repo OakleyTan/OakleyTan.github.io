@@ -24,9 +24,12 @@ assets/fonts/           Jost and DM Mono, self-hosted (SIL Open Font License, se
   (or the same with `<p>`). Edit both halves. English is the default; `?lang=zh` opens the Chinese version, and the
   visitor's last choice is remembered.
 - **Add a paper.** Copy one `<li class="pub">` block in the Publications section, change the text and links, and set
-  `data-topic` to `fgl` or `agent` so the filter buttons work. Put its figure in `assets/img/pubs/` and keep the
+  `data-topic` to `trust` or `agent` so the filter buttons work. Put its figure in `assets/img/pubs/` and keep the
   `width`/`height` attributes equal to the image's pixel size, which keeps the page from jumping while images load.
   Co-authored papers use the shorter `<li class="cpub">` block.
+- **Long author lists.** Add `data-collapse` to the `<p class="authors">`, keep the first three names outside
+  `<span class="au-x">` and put everyone else inside it. The page then shows "A, B, C, …"; clicking the ellipsis
+  expands the full list.
 - **Numbers.** The counts in the stats strip (papers, citations, stars) are typed by hand; update them when they change.
 
 ## Preview locally

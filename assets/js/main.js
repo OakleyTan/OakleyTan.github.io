@@ -8,11 +8,11 @@
   var META = {
     en: {
       title: 'Zihan Tan · Wuhan University',
-      desc: 'Zihan Tan (谭子函) is a Ph.D. student at the School of Computer Science, Wuhan University, working on federated graph learning, self-improving AI agents and agent benchmarks.'
+      desc: 'Zihan Tan (谭子函) is a Ph.D. student at the School of Computer Science, Wuhan University, working on self-improving AI, trustworthy AI and agent benchmarks.'
     },
     zh: {
       title: '谭子函 · 武汉大学',
-      desc: '谭子函（Zihan Tan），武汉大学计算机学院博士研究生，研究联邦图学习、自我改进智能体与智能体评测。'
+      desc: '谭子函（Zihan Tan），武汉大学计算机学院博士研究生，研究自我改进 AI、可信 AI 与智能体评测。'
     }
   };
 
